@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix 雙語字幕</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="badge">CC</span>
+        <h1>Netflix 雙語字幕</h1>
+      </div>
+      <label class="switch" title="顯示或隱藏第二字幕">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card">
+      <div class="status-row">
+        <span class="label">目前第二字幕</span>
+        <span id="current-lang" class="value">讀取中…</span>
+      </div>
+      <p class="hint">在 Netflix 播放器的「音訊與字幕」選單即可直接切換第二字幕語言。</p>
+    </section>
+
+    <section class="controls">
+      <div class="control-group">
+        <div class="control-label">
+          <span>字體大小</span>
+          <span id="font-size-val" class="metric">26px</span>
+        </div>
+        <input type="range" id="font-size" min="16" max="44" step="1" value="26" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>垂直位置（距底部）</span>
+          <span id="bottom-pos-val" class="metric">14%</span>
+        </div>
+        <input type="range" id="bottom-pos" min="2" max="40" step="1" value="14" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>背景透明度</span>
+          <span id="bg-opacity-val" class="metric">45%</span>
+        </div>
+        <input type="range" id="bg-opacity" min="0" max="85" step="5" value="45" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>字幕顏色</span>
+        </div>
+        <div class="color-swatches" id="color-swatches">
+          <button type="button" class="swatch" data-color="#FFE58F" style="background:#FFE58F" title="暖黃色"></button>
+          <button type="button" class="swatch" data-color="#FFFFFF" style="background:#FFFFFF" title="純白色"></button>
+          <button type="button" class="swatch" data-color="#91D5FF" style="background:#91D5FF" title="淡青色"></button>
+          <button type="button" class="swatch" data-color="#B7EB8F" style="background:#B7EB8F" title="淡綠色"></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="shortcut-tip">快捷鍵：<kbd>D</kbd> 一鍵隱藏／顯示第二字幕</span>
+      <button type="button" id="reset-btn" class="reset-btn">重設</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

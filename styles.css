@@ -1,0 +1,197 @@
+/* =========================================================
+   Netflix Dual Subtitles - Native Menu Column & Overlay CSS
+   ========================================================= */
+
+/* Injected "第二字幕" column inside Netflix Audio & Subtitles menu */
+.nds-subtitle-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  max-width: 300px;
+  max-height: 75vh;
+  padding: 0 16px 14px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  box-sizing: border-box;
+  font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+  color: #e5e5e5;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.nds-column-header {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 16px 12px 14px 36px;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.nds-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 10px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.nds-track-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nds-track-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.nds-track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #b3b3b3;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.nds-track-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nds-track-item.nds-selected {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nds-check-slot {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nds-check-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  fill: none;
+  opacity: 0;
+}
+
+.nds-track-item.nds-selected .nds-check-icon {
+  opacity: 1;
+}
+
+.nds-track-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nds-empty-state {
+  padding: 12px 12px 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b3b3b3;
+  word-break: break-word;
+}
+
+.nds-reload-btn {
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nds-reload-btn:hover {
+  background: #f40612;
+}
+
+/* =========================================================
+   Secondary Subtitle Overlay (Fullscreen-safe)
+   ========================================================= */
+
+/* Lift Netflix native subtitles upward when dual subtitles are active so primary sits cleanly on top */
+.nds-dual-active .player-timedtext {
+  transform: translateY(calc(-1 * var(--nds-lift, 52px))) !important;
+  transition: transform 0.12s ease-out;
+}
+
+#nds-subtitle-overlay {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  z-index: 2147483640;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity 0.12s ease;
+}
+
+#nds-subtitle-overlay.nds-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nds-subtitle-box {
+  display: inline-block;
+  max-width: 88%;
+  padding: 4px 12px;
+  border-radius: 6px;
+  line-height: 1.38;
+  font-family: Netflix Sans, "PingFang TC", "Noto Sans TC", "Apple SD Gothic Neo", "Malgun Gothic", Helvetica Neue, Arial, sans-serif;
+  font-weight: 500;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(0, 0, 0, 0.75);
+}
+
+/* Subtle shortcut toast */
+#nds-toast {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 2147483645;
+  background: rgba(20, 20, 20, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: Netflix Sans, "PingFang TC", Helvetica Neue, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#nds-toast.nds-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
