@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Netflix Dual Subtitles
 // @namespace    netflix-dual-subtitles
-// @version      1.2.0
+// @version      1.3.0
 // @description  在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。
 // @match        *://*.netflix.com/*
 // @inject-into  page
@@ -697,6 +697,10 @@
         color: #a3a3a3;
         padding-top: 2px;
       }
+      .nds-dual-active .player-timedtext {
+        transform: translateY(calc(-1 * var(--nds-lift, 52px))) !important;
+        transition: transform 0.12s ease-out;
+      }
       #nds-subtitle-overlay {
         position: absolute;
         left: 5%;
@@ -1054,11 +1058,54 @@
 
   function applyOverlayStyles() {
     if (!state.overlayEl || !state.boxEl) return;
-    const { fontSize, color, bgOpacity, bottomPercent } = state.settings;
-    state.overlayEl.style.bottom = `${bottomPercent}%`;
+    const { fontSize, color, bgOpacity } = state.settings;
     state.boxEl.style.fontSize = `${fontSize}px`;
     state.boxEl.style.color = color;
     state.boxEl.style.backgroundColor = `rgba(0, 0, 0, ${bgOpacity})`;
+    updateOverlayPosition();
+  }
+
+  function updateOverlayPosition() {
+    if (!state.overlayEl || !state.boxEl) return;
+    const host = state.overlayEl.parentElement;
+    if (!host) return;
+
+    const isDualActive = state.settings.enabled && Boolean(state.selectedTrackId);
+    host.classList.toggle('nds-dual-active', isDualActive);
+
+    if (!isDualActive) {
+      host.style.removeProperty('--nds-lift');
+      return;
+    }
+
+    const hostRect = host.getBoundingClientRect();
+    const boxHeight = state.boxEl.offsetHeight || Math.round(state.settings.fontSize * 1.6);
+    const extraLift = Math.round(((state.settings.bottomPercent - 6) / 100) * hostRect.height);
+    const liftPx = Math.max(0, Math.max(48, Math.ceil(boxHeight + 14)) + extraLift);
+    host.style.setProperty('--nds-lift', `${liftPx}px`);
+
+    const nativeContainers = host.querySelectorAll('.player-timedtext-text-container');
+    const midY = hostRect.top + hostRect.height * 0.45;
+    let lowestBottom = 0;
+    let hasVisibleNative = false;
+
+    for (let i = 0; i < nativeContainers.length; i++) {
+      const rect = nativeContainers[i].getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.bottom >= midY) {
+        hasVisibleNative = true;
+        if (rect.bottom > lowestBottom) lowestBottom = rect.bottom;
+      }
+    }
+
+    if (hasVisibleNative) {
+      const desiredTop = lowestBottom - hostRect.top + 10;
+      const maxTop = Math.max(20, hostRect.height - boxHeight - 12);
+      state.overlayEl.style.top = `${Math.min(desiredTop, maxTop)}px`;
+      state.overlayEl.style.bottom = 'auto';
+    } else {
+      state.overlayEl.style.top = 'auto';
+      state.overlayEl.style.bottom = `${state.settings.bottomPercent}%`;
+    }
   }
 
   function refreshOverlayVisibility() {
@@ -1068,6 +1115,7 @@
       Boolean(state.selectedTrackId) &&
       Boolean(state.lastRenderedText);
     state.overlayEl.classList.toggle('nds-hidden', !shouldShow);
+    updateOverlayPosition();
   }
 
   function clearSubtitleText() {
@@ -1149,6 +1197,8 @@
       state.lastRenderedText = text;
       state.boxEl.textContent = text;
       refreshOverlayVisibility();
+    } else if (state.lastRenderedText) {
+      updateOverlayPosition();
     }
   }
 
