@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Netflix Dual Subtitles
 // @namespace    netflix-dual-subtitles
-// @version      1.4.0
+// @version      1.5.0
 // @description  在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。
 // @match        *://*.netflix.com/*
 // @inject-into  page
@@ -51,8 +51,7 @@
     toastTimer: null,
     lastUrl: location.href,
     settingsOpen: false,
-    domReady: false,
-    lockedTopRatio: null
+    domReady: false
   };
 
   function loadSettings() {
@@ -1079,43 +1078,18 @@
       return;
     }
 
-    const hostRect = host.getBoundingClientRect();
-    if (hostRect.height <= 0) return;
+    const hostHeight = host.clientHeight || window.innerHeight;
+    if (hostHeight <= 0) return;
 
-    // Reserve a fixed 2-line height so primary subtitles never bob between 1-line and 2-line cues
+    // Fixed mathematical baselines: independent of whether primary/secondary cues are visible or 1 vs 2 lines
     const reservedTwoLineHeight = Math.ceil(state.settings.fontSize * 1.42 * 2 + 16);
-    const extraLift = Math.round(((state.settings.bottomPercent - 6) / 100) * hostRect.height);
-    const liftPx = Math.max(0, reservedTwoLineHeight + extraLift);
+    const bottomMarginPx = Math.round(hostHeight * (state.settings.bottomPercent / 100));
+    const secondaryTop = Math.max(20, hostHeight - bottomMarginPx - reservedTwoLineHeight);
+    const liftPx = Math.max(0, Math.round(bottomMarginPx + reservedTwoLineHeight + 10 - hostHeight * 0.095));
+
     host.style.setProperty('--nds-lift', `${liftPx}px`);
-
-    const nativeContainers = host.querySelectorAll('.player-timedtext-text-container');
-    const midY = hostRect.top + hostRect.height * 0.45;
-    let lowestBottom = 0;
-    let hasVisibleNative = false;
-
-    for (let i = 0; i < nativeContainers.length; i++) {
-      const rect = nativeContainers[i].getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && rect.bottom >= midY) {
-        hasVisibleNative = true;
-        if (rect.bottom > lowestBottom) lowestBottom = rect.bottom;
-      }
-    }
-
-    const maxTop = Math.max(20, hostRect.height - reservedTwoLineHeight - 8);
-    if (hasVisibleNative) {
-      const desiredTop = Math.min(lowestBottom - hostRect.top + 8, maxTop);
-      state.lockedTopRatio = desiredTop / hostRect.height;
-      state.overlayEl.style.top = `${desiredTop}px`;
-      state.overlayEl.style.bottom = 'auto';
-    } else if (state.lockedTopRatio !== null) {
-      const fallbackTop = Math.min(Math.round(state.lockedTopRatio * hostRect.height), maxTop);
-      state.overlayEl.style.top = `${fallbackTop}px`;
-      state.overlayEl.style.bottom = 'auto';
-    } else {
-      const defaultTop = Math.max(20, hostRect.height - reservedTwoLineHeight - Math.max(12, Math.round(hostRect.height * (state.settings.bottomPercent / 100))));
-      state.overlayEl.style.top = `${defaultTop}px`;
-      state.overlayEl.style.bottom = 'auto';
-    }
+    state.overlayEl.style.top = `${secondaryTop}px`;
+    state.overlayEl.style.bottom = 'auto';
   }
 
   function refreshOverlayVisibility() {
