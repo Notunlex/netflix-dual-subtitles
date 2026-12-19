@@ -57,9 +57,17 @@ netflix-dual-subtitles/
 - **Toggle Visibility**: Press **`D`** while watching to hide/show the secondary subtitle.
 - **Adjust Layout**: Click the extension icon in Chrome's toolbar to fine-tune font size, bottom position, subtitle spacing, text color, and background opacity.
 
+### Privacy
+
+- **100% Local Execution**: Runs entirely in your browser with no backend server, no third-party translation APIs, no analytics, and no tracking.
+- **Local Settings Only**: Your preferences (language, font size, position, spacing, color, and opacity) are stored only in your browser (`chrome.storage.sync` for Chrome or `localStorage` for Safari).
+
 ### Disclaimer
 
-This project is intended for personal language-learning use only and is not affiliated with or endorsed by Netflix.
+- **Personal Use Only**: This independent, open-source project is intended for personal, non-commercial language-learning use by Netflix subscribers on their own accounts.
+- **No Content Distribution or DRM Bypass**: This project does not host, store, download, or redistribute any subtitle files or copyrighted media, nor does it circumvent DRM. It only reads subtitle data that Netflix already delivers to your active browser session.
+- **Trademark & Affiliation**: Not affiliated with, endorsed by, or sponsored by Netflix, Inc. "Netflix" is a registered trademark of Netflix, Inc.
+- **Terms of Use & Warranty**: Users are solely responsible for complying with Netflix's Terms of Use and applicable laws in their jurisdiction. This software is provided "as is", without warranty of any kind.
 
 ### License
 
@@ -105,9 +113,17 @@ MIT
 - **快速隱藏／顯示**：播放時按鍵盤 **`D`** 鍵。
 - **調整位置與外觀**：點擊 Chrome 工具列上的擴充功能圖示，即可即時調整字體大小、距底部高度、主副字幕間距、顏色與背景透明度。
 
+### 隱私聲明
+
+- **完全本地執行**：全程在瀏覽器本地運作，沒有後端伺服器、不呼叫任何第三方翻譯 API，也不含任何追蹤或資料蒐集機制。
+- **僅儲存本地設定**：你的偏好設定（語言、字體大小、位置、間距、顏色與透明度）僅保存在個人瀏覽器中（Chrome 使用 `chrome.storage.sync`，Safari 使用 `localStorage`）。
+
 ### 免責聲明
 
-本專案僅供個人語言學習使用，與 Netflix 無任何官方關聯。
+- **僅供個人學習使用**：本專案為獨立開源工具，僅供 Netflix 訂閱者在個人帳號下作為非商業語言學習輔助使用。
+- **不散佈內容、不繞過 DRM**：本專案不託管、不保存、不下載亦不散佈任何字幕檔或受版權保護的影音內容，也不會繞過任何 DRM 保護機制，僅於本地即時讀取 Netflix 本身已傳送到你瀏覽器登入階段的字幕資料。
+- **商標與非官方聲明**：本專案與 Netflix, Inc. 無任何關聯、合作或背書關係；「Netflix」為 Netflix, Inc. 之註冊商標。
+- **條款與免責**：使用者須自行遵守所在地相關法規與 Netflix 服務條款。本軟體依「現況（as is）」提供，不附帶任何明示或默示擔保。
 
 ### 授權條款
 
