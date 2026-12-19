@@ -2,7 +2,7 @@
    Netflix Dual Subtitles - Native Menu Column & Overlay CSS
    ========================================================= */
 
-/* Injected "第二字幕" column inside Netflix Audio & Subtitles menu */
+/* Injected "Secondary Subtitles" column inside Netflix Audio & Subtitles menu */
 .nds-subtitle-column {
   display: flex;
   flex-direction: column;
