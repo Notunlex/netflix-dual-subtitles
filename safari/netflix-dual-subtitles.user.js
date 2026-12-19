@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Netflix Dual Subtitles
 // @namespace    netflix-dual-subtitles
-// @version      1.5.0
+// @version      1.5.1
 // @description  在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。
 // @match        *://*.netflix.com/*
 // @inject-into  page
@@ -699,7 +699,6 @@
       }
       .nds-dual-active .player-timedtext {
         transform: translateY(calc(-1 * var(--nds-lift, 52px))) !important;
-        transition: transform 0.12s ease-out;
       }
       #nds-subtitle-overlay {
         position: absolute;
