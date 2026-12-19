@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Netflix Dual Subtitles
 // @namespace    netflix-dual-subtitles
-// @version      1.5.2
+// @version      1.5.3
 // @description  在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。
 // @match        *://*.netflix.com/*
 // @inject-into  page
@@ -884,7 +884,7 @@
     );
 
     panel.appendChild(
-      createSliderRow('主副字幕間距', -60, 60, 2, state.settings.gapOffset || 0, 'px', (gapOffset) => {
+      createSliderRow('主副字幕間距', -150, 120, 2, state.settings.gapOffset || 0, 'px', (gapOffset) => {
         saveSettings({ gapOffset });
       })
     );
@@ -1087,11 +1087,18 @@
     const hostHeight = host.clientHeight || window.innerHeight;
     if (hostHeight <= 0) return;
 
-    // Fixed mathematical baselines: independent of whether primary/secondary cues are visible or 1 vs 2 lines
+    // Fixed mathematical baselines: independent of cue timing or 1 vs 2 lines
     const reservedTwoLineHeight = Math.ceil(state.settings.fontSize * 1.42 * 2 + 12);
     const bottomMarginPx = Math.round(hostHeight * (state.settings.bottomPercent / 100));
-    const secondaryTop = Math.max(20, hostHeight - bottomMarginPx - reservedTwoLineHeight);
-    const liftPx = Math.max(0, Math.round(bottomMarginPx + reservedTwoLineHeight + 8 - hostHeight * 0.145 + (state.settings.gapOffset || 0)));
+    const gapOffset = state.settings.gapOffset || 0;
+    const liftPx = Math.max(0, Math.round(bottomMarginPx + reservedTwoLineHeight - hostHeight * 0.145));
+    const secondaryTop = Math.max(
+      20,
+      Math.min(
+        hostHeight - 24,
+        hostHeight - bottomMarginPx - reservedTwoLineHeight - 40 + gapOffset
+      )
+    );
 
     host.style.setProperty('--nds-lift', `${liftPx}px`);
     state.overlayEl.style.top = `${secondaryTop}px`;
