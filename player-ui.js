@@ -8,7 +8,8 @@
     fontSize: 26,
     color: '#FFE58F',
     bgOpacity: 0.45,
-    bottomPercent: 6
+    bottomPercent: 6,
+    gapOffset: 0
   };
 
   const state = {
@@ -394,10 +395,10 @@
     if (hostHeight <= 0) return;
 
     // Fixed mathematical baselines: independent of whether primary/secondary cues are visible or 1 vs 2 lines
-    const reservedTwoLineHeight = Math.ceil(state.settings.fontSize * 1.42 * 2 + 16);
+    const reservedTwoLineHeight = Math.ceil(state.settings.fontSize * 1.42 * 2 + 12);
     const bottomMarginPx = Math.round(hostHeight * (state.settings.bottomPercent / 100));
     const secondaryTop = Math.max(20, hostHeight - bottomMarginPx - reservedTwoLineHeight);
-    const liftPx = Math.max(0, Math.round(bottomMarginPx + reservedTwoLineHeight + 10 - hostHeight * 0.095));
+    const liftPx = Math.max(0, Math.round(bottomMarginPx + reservedTwoLineHeight + 8 - hostHeight * 0.145 + (state.settings.gapOffset || 0)));
 
     host.style.setProperty('--nds-lift', `${liftPx}px`);
     state.overlayEl.style.top = `${secondaryTop}px`;

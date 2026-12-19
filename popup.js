@@ -3,7 +3,8 @@ const DEFAULT_SETTINGS = {
   fontSize: 26,
   color: '#FFE58F',
   bgOpacity: 0.45,
-  bottomPercent: 6
+  bottomPercent: 6,
+  gapOffset: 0
 };
 
 const els = {
@@ -13,6 +14,8 @@ const els = {
   fontSizeVal: document.getElementById('font-size-val'),
   bottomPos: document.getElementById('bottom-pos'),
   bottomPosVal: document.getElementById('bottom-pos-val'),
+  gapOffset: document.getElementById('gap-offset'),
+  gapOffsetVal: document.getElementById('gap-offset-val'),
   bgOpacity: document.getElementById('bg-opacity'),
   bgOpacityVal: document.getElementById('bg-opacity-val'),
   swatches: Array.from(document.querySelectorAll('.swatch')),
@@ -25,6 +28,8 @@ function renderUI(settings) {
   els.fontSizeVal.textContent = `${settings.fontSize}px`;
   els.bottomPos.value = settings.bottomPercent;
   els.bottomPosVal.textContent = `${settings.bottomPercent}%`;
+  els.gapOffset.value = settings.gapOffset;
+  els.gapOffsetVal.textContent = `${settings.gapOffset}px`;
 
   const opacityPct = Math.round(settings.bgOpacity * 100);
   els.bgOpacity.value = opacityPct;
@@ -84,6 +89,12 @@ els.bottomPos.addEventListener('input', () => {
   const bottomPercent = Number(els.bottomPos.value);
   els.bottomPosVal.textContent = `${bottomPercent}%`;
   savePartial({ bottomPercent });
+});
+
+els.gapOffset.addEventListener('input', () => {
+  const gapOffset = Number(els.gapOffset.value);
+  els.gapOffsetVal.textContent = `${gapOffset}px`;
+  savePartial({ gapOffset });
 });
 
 els.bgOpacity.addEventListener('input', () => {
