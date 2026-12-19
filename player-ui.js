@@ -60,7 +60,7 @@
       sendResponse({
         isWatchPage: Boolean(getWatchMovieId()),
         trackCount: state.currentTracks.length,
-        selectedLanguage: selected ? selected.languageDescription : '關閉',
+        selectedLanguage: selected ? selected.languageDescription : 'Off',
         settings: state.settings
       });
       return true;
@@ -160,12 +160,12 @@
     if (state.selectedTrackId !== track.id) return;
 
     if (!rawText) {
-      showToast(`無法載入「${track.languageDescription}」字幕`);
+      showToast(`Failed to load "${track.languageDescription}" subtitles`);
       return;
     }
 
     state.cues = window.NDSParser.parseSubtitle(rawText, track.format);
-    showToast(`第二字幕：${track.languageDescription}`);
+    showToast(`Secondary Subtitles: ${track.languageDescription}`);
   }
 
   async function fetchSubtitleContent(urls) {
@@ -223,7 +223,7 @@
 
     const header = document.createElement('h3');
     header.className = 'nds-column-header';
-    header.textContent = '第二字幕';
+    header.textContent = 'Secondary Subtitles';
     col.appendChild(header);
 
     const list = document.createElement('ul');
@@ -282,13 +282,13 @@
       empty.className = 'nds-empty-state';
 
       const line1 = document.createElement('div');
-      line1.textContent = '尚未偵測到此影片的字幕清單。';
+      line1.textContent = 'Subtitle list not detected yet.';
       const line2 = document.createElement('div');
-      line2.textContent = '若是剛安裝擴充功能，請重新整理頁面即可載入。';
+      line2.textContent = 'If you just installed the extension, please refresh the page to load subtitles.';
 
       const btn = document.createElement('button');
       btn.className = 'nds-reload-btn';
-      btn.textContent = '重新整理頁面';
+      btn.textContent = 'Refresh Page';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         location.reload();
@@ -302,7 +302,7 @@
     }
 
     list.appendChild(
-      createMenuItem('關閉', '', state.selectedTrackId === null, () => {
+      createMenuItem('Off', '', state.selectedTrackId === null, () => {
         selectTrack(null, true);
       })
     );
@@ -522,7 +522,7 @@
       const nextEnabled = !state.settings.enabled;
       saveSettings({ enabled: nextEnabled });
       refreshOverlayVisibility();
-      showToast(nextEnabled ? '第二字幕：已顯示' : '第二字幕：已隱藏');
+      showToast(nextEnabled ? 'Secondary Subtitles: Shown' : 'Secondary Subtitles: Hidden');
     }
   });
 

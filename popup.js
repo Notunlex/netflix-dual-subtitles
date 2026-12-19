@@ -51,20 +51,20 @@ function queryActiveTabStatus() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const tab = tabs && tabs[0];
     if (!tab || !tab.id || !tab.url || !tab.url.includes('netflix.com')) {
-      els.currentLang.textContent = '未在 Netflix 頁面';
+      els.currentLang.textContent = 'Not on Netflix';
       return;
     }
 
     chrome.tabs.sendMessage(tab.id, { type: 'NDS_GET_STATUS' }, (resp) => {
       if (chrome.runtime.lastError || !resp) {
-        els.currentLang.textContent = '請重新整理 Netflix 頁面';
+        els.currentLang.textContent = 'Refresh Netflix page';
         return;
       }
       if (!resp.isWatchPage) {
-        els.currentLang.textContent = '請先開始播放影片';
+        els.currentLang.textContent = 'Start playing a video';
         return;
       }
-      els.currentLang.textContent = resp.selectedLanguage || '關閉';
+      els.currentLang.textContent = resp.selectedLanguage || 'Off';
     });
   });
 }

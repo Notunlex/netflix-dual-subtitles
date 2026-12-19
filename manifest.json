@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Netflix Dual Subtitles",
-  "version": "1.5.3",
-  "description": "在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。",
+  "version": "1.6.0",
+  "description": "Adds a Secondary Subtitles column inside Netflix's native Audio & Subtitles menu to display two official subtitle tracks simultaneously for language learning.",
   "permissions": ["storage"],
   "host_permissions": [
     "*://*.netflix.com/*",
@@ -15,7 +15,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Netflix 雙語字幕設定",
+    "default_title": "Netflix Dual Subtitles",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Netflix Dual Subtitles
 // @namespace    netflix-dual-subtitles
-// @version      1.5.3
-// @description  在 Netflix 播放器原生的「音訊與字幕」選單中加入「第二字幕」欄位，支援自由切換官方雙語字幕以輔助語言學習。
+// @version      1.6.0
+// @description  Adds a "Secondary Subtitles" column to Netflix's native Audio & Subtitles menu to display two official subtitle tracks simultaneously.
 // @match        *://*.netflix.com/*
 // @inject-into  page
 // @run-at       document-start
@@ -498,12 +498,12 @@
     if (state.selectedTrackId !== track.id) return;
 
     if (!rawText) {
-      showToast(`無法載入「${track.languageDescription}」字幕`);
+      showToast(`Failed to load "${track.languageDescription}" subtitles`);
       return;
     }
 
     state.cues = parseSubtitle(rawText, track.format);
-    showToast(`第二字幕：${track.languageDescription}`);
+    showToast(`Secondary Subtitles: ${track.languageDescription}`);
   }
 
   async function fetchSubtitleContent(urls) {
@@ -855,7 +855,7 @@
     toggleBtn.type = 'button';
     toggleBtn.className = 'nds-settings-toggle';
     const labelSpan = document.createElement('span');
-    labelSpan.textContent = '外觀設定';
+    labelSpan.textContent = 'Appearance';
     const arrowSpan = document.createElement('span');
     arrowSpan.textContent = state.settingsOpen ? '▲' : '▼';
     toggleBtn.appendChild(labelSpan);
@@ -872,26 +872,26 @@
     });
 
     panel.appendChild(
-      createSliderRow('字體大小', 16, 44, 1, state.settings.fontSize, 'px', (fontSize) => {
+      createSliderRow('Font Size', 16, 44, 1, state.settings.fontSize, 'px', (fontSize) => {
         saveSettings({ fontSize });
       })
     );
 
     panel.appendChild(
-      createSliderRow('距底部高度', 2, 40, 1, state.settings.bottomPercent, '%', (bottomPercent) => {
+      createSliderRow('Bottom Position', 2, 40, 1, state.settings.bottomPercent, '%', (bottomPercent) => {
         saveSettings({ bottomPercent });
       })
     );
 
     panel.appendChild(
-      createSliderRow('主副字幕間距', -150, 120, 2, state.settings.gapOffset || 0, 'px', (gapOffset) => {
+      createSliderRow('Subtitle Spacing', -150, 120, 2, state.settings.gapOffset || 0, 'px', (gapOffset) => {
         saveSettings({ gapOffset });
       })
     );
 
     panel.appendChild(
       createSliderRow(
-        '背景透明度',
+        'Background Opacity',
         0,
         85,
         5,
@@ -927,7 +927,7 @@
 
     const tip = document.createElement('div');
     tip.className = 'nds-shortcut-note';
-    tip.textContent = '快捷鍵：按 D 隱藏／顯示第二字幕';
+    tip.textContent = 'Shortcut: Press D to toggle secondary subtitles';
     panel.appendChild(tip);
 
     footer.appendChild(toggleBtn);
@@ -953,7 +953,7 @@
 
     const header = document.createElement('h3');
     header.className = 'nds-column-header';
-    header.textContent = '第二字幕';
+    header.textContent = 'Secondary Subtitles';
     col.appendChild(header);
 
     const list = document.createElement('ul');
@@ -975,14 +975,14 @@
       empty.className = 'nds-empty-state';
 
       const line1 = document.createElement('div');
-      line1.textContent = '尚未偵測到此影片的字幕清單。';
+      line1.textContent = 'Subtitle list not detected yet.';
       const line2 = document.createElement('div');
-      line2.textContent = '請重新整理頁面以載入官方字幕。';
+      line2.textContent = 'Please refresh the page to load official subtitles.';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'nds-reload-btn';
-      btn.textContent = '重新整理頁面';
+      btn.textContent = 'Refresh Page';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         location.reload();
@@ -996,7 +996,7 @@
     }
 
     list.appendChild(
-      createMenuItem('關閉', '', state.selectedTrackId === null, () => {
+      createMenuItem('Off', '', state.selectedTrackId === null, () => {
         selectTrack(null, true);
       })
     );
@@ -1214,7 +1214,7 @@
         const nextEnabled = !state.settings.enabled;
         saveSettings({ enabled: nextEnabled });
         refreshOverlayVisibility();
-        showToast(nextEnabled ? '第二字幕：已顯示' : '第二字幕：已隱藏');
+        showToast(nextEnabled ? 'Secondary Subtitles: Shown' : 'Secondary Subtitles: Hidden');
       }
     });
 
