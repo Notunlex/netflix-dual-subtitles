@@ -23,7 +23,8 @@
     boxEl: null,
     toastEl: null,
     toastTimer: null,
-    lastUrl: location.href
+    lastUrl: location.href,
+    lockedTopRatio: null
   };
 
   function loadSettings() {
@@ -391,9 +392,12 @@
     }
 
     const hostRect = host.getBoundingClientRect();
-    const boxHeight = state.boxEl.offsetHeight || Math.round(state.settings.fontSize * 1.6);
+    if (hostRect.height <= 0) return;
+
+    // Reserve a fixed 2-line height so primary subtitles never bob between 1-line and 2-line cues
+    const reservedTwoLineHeight = Math.ceil(state.settings.fontSize * 1.42 * 2 + 16);
     const extraLift = Math.round(((state.settings.bottomPercent - 6) / 100) * hostRect.height);
-    const liftPx = Math.max(0, Math.max(48, Math.ceil(boxHeight + 14)) + extraLift);
+    const liftPx = Math.max(0, reservedTwoLineHeight + extraLift);
     host.style.setProperty('--nds-lift', `${liftPx}px`);
 
     // Find bottom-half Netflix native primary subtitles (ignore top-of-screen signs)
@@ -412,14 +416,20 @@
       }
     }
 
+    const maxTop = Math.max(20, hostRect.height - reservedTwoLineHeight - 8);
     if (hasVisibleNative) {
-      const desiredTop = lowestBottom - hostRect.top + 10;
-      const maxTop = Math.max(20, hostRect.height - boxHeight - 12);
-      state.overlayEl.style.top = `${Math.min(desiredTop, maxTop)}px`;
+      const desiredTop = Math.min(lowestBottom - hostRect.top + 8, maxTop);
+      state.lockedTopRatio = desiredTop / hostRect.height;
+      state.overlayEl.style.top = `${desiredTop}px`;
+      state.overlayEl.style.bottom = 'auto';
+    } else if (state.lockedTopRatio !== null) {
+      const fallbackTop = Math.min(Math.round(state.lockedTopRatio * hostRect.height), maxTop);
+      state.overlayEl.style.top = `${fallbackTop}px`;
       state.overlayEl.style.bottom = 'auto';
     } else {
-      state.overlayEl.style.top = 'auto';
-      state.overlayEl.style.bottom = `${state.settings.bottomPercent}%`;
+      const defaultTop = Math.max(20, hostRect.height - reservedTwoLineHeight - Math.max(12, Math.round(hostRect.height * (state.settings.bottomPercent / 100))));
+      state.overlayEl.style.top = `${defaultTop}px`;
+      state.overlayEl.style.bottom = 'auto';
     }
   }
 
