@@ -133,7 +133,6 @@
 /* Lift Netflix native subtitles upward when dual subtitles are active so primary sits cleanly on top */
 .nds-dual-active .player-timedtext {
   transform: translateY(calc(-1 * var(--nds-lift, 52px))) !important;
-  transition: transform 0.12s ease-out;
 }
 
 #nds-subtitle-overlay {
